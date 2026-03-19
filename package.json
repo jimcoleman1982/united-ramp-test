@@ -1,0 +1,16 @@
+{
+  "name": "united-airlines-ramp-guide",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "parse-pdfs": "node scripts/parse-pdfs.js",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "netlify-cli": "^19.0.0"
+  }
+}

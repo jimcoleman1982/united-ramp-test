@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="description" content="Practice United Airlines city and airport codes for DIA (Denver). Free quiz with 201 UA and UAX city codes.">
+<meta property="og:title" content="United Airlines City Codes Quiz">
+<meta property="og:description" content="Practice UA and UAX airport city codes specific to DIA (Denver). Test yourself with 201 codes in two quiz modes.">
+<title>United Airlines City Codes Quiz</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #333; line-height: 1.5; -webkit-tap-highlight-color: transparent; display: flex; justify-content: center; min-height: 100vh; }
+.container { width: 100%; max-width: 600px; padding: 16px; }
+h1 { text-align: center; color: #00247d; margin-bottom: 8px; font-size: 1.5em; }
+.subtitle { text-align: center; color: #666; margin-bottom: 20px; font-size: 0.95em; }
+.start-screen { text-align: center; padding: 32px 12px; }
+.start-screen .logo { font-size: 2.8em; margin-bottom: 12px; }
+.toggle-group { margin-bottom: 24px; }
+.toggle-label { font-weight: 600; color: #00247d; margin-bottom: 8px; font-size: 1em; }
+.toggle-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.toggle-btn { padding: 12px 24px; border: 2px solid #00247d; border-radius: 8px; background: white; color: #00247d; font-size: 1em; cursor: pointer; transition: all 0.2s; min-width: 130px; -webkit-user-select: none; user-select: none; }
+.toggle-btn.active { background: #00247d; color: white; }
+.toggle-btn:hover { opacity: 0.85; }
+.btn { padding: 16px 32px; border: none; border-radius: 8px; font-size: 1.1em; cursor: pointer; transition: all 0.2s; -webkit-user-select: none; user-select: none; }
+.btn-primary { background: #00247d; color: white; }
+.btn-primary:hover { background: #001a5e; }
+.btn-secondary { background: #e0e0e0; color: #333; }
+.btn-secondary:hover { background: #ccc; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.progress-bar { background: #e0e0e0; border-radius: 12px; height: 10px; margin-bottom: 12px; overflow: hidden; }
+.progress-fill { background: #00247d; height: 100%; transition: width 0.3s; border-radius: 12px; }
+.progress-text { text-align: center; color: #666; margin-bottom: 16px; font-size: 0.95em; }
+.question-card { background: white; border-radius: 14px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.question-number { color: #00247d; font-weight: 600; font-size: 0.9em; margin-bottom: 8px; }
+.question-text { font-size: 1.3em; margin-bottom: 18px; font-weight: 600; text-align: center; }
+.question-text .code-display { font-size: 2.2em; color: #00247d; display: block; margin: 10px 0; letter-spacing: 6px; }
+.question-text .city-display { font-size: 1.15em; color: #333; display: block; margin: 10px 0; }
+.question-prompt { font-size: 0.95em; color: #888; text-align: center; margin-bottom: 16px; }
+.options { display: flex; flex-direction: column; gap: 12px; }
+.option { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer; transition: all 0.15s; min-height: 54px; -webkit-user-select: none; user-select: none; font-size: 1.1em; }
+.option:hover { border-color: #90a4f9; background: #f8f9ff; }
+.option.selected { border-color: #00247d; background: #e8eaf6; }
+.option.correct { border-color: #2e7d32; background: #e8f5e9; }
+.option.incorrect { border-color: #c62828; background: #fce4ec; }
+.option.show-correct { border-color: #2e7d32; background: #e8f5e9; }
+.option input { margin: 0; flex-shrink: 0; width: 22px; height: 22px; }
+.option label { cursor: pointer; flex: 1; }
+.feedback { margin-top: 16px; padding: 16px 18px; border-radius: 8px; font-weight: 600; display: none; text-align: center; font-size: 1.05em; }
+.feedback.correct { display: block; background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.feedback.incorrect { display: block; background: #fce4ec; color: #c62828; border: 1px solid #ef9a9a; }
+.nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 10px; }
+.nav-buttons .btn { padding: 14px 24px; font-size: 1.05em; }
+.results-card { background: white; border-radius: 14px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.score-display { text-align: center; padding: 24px; margin-bottom: 24px; }
+.score-number { font-size: 2.8em; font-weight: 700; color: #00247d; }
+.score-label { color: #666; font-size: 1.05em; }
+.score-percent { font-size: 1.4em; font-weight: 600; margin-top: 8px; }
+.score-percent.pass { color: #2e7d32; }
+.score-percent.fail { color: #c62828; }
+.review-item { padding: 16px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid; }
+.review-item.correct { border-left-color: #2e7d32; background: #f1f8e9; }
+.review-item.incorrect { border-left-color: #c62828; background: #fce4ec; }
+.review-item.skipped { border-left-color: #f57f17; background: #fff8e1; }
+.review-q { font-weight: 600; margin-bottom: 4px; font-size: 1em; }
+.review-detail { font-size: 0.95em; color: #555; }
+.review-detail .your-answer { color: #c62828; }
+.review-detail .correct-answer { color: #2e7d32; font-weight: 600; }
+.filter-buttons { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.filter-btn { padding: 10px 16px; border: 1px solid #ddd; border-radius: 20px; background: white; cursor: pointer; font-size: 0.9em; -webkit-user-select: none; user-select: none; }
+.filter-btn.active { background: #00247d; color: white; border-color: #00247d; }
+.bottom-actions { text-align: center; margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.bottom-actions .btn { font-size: 0.9em; padding: 12px 18px; }
+.mode-desc { text-align: center; color: #555; font-size: 0.95em; margin-bottom: 18px; padding: 0 8px; }
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .container { padding: 10px; }
+  .question-card, .results-card { padding: 16px; }
+  h1 { font-size: 1.3em; }
+  .option { padding: 14px 14px; font-size: 1em; }
+  .toggle-btn { padding: 10px 14px; font-size: 0.9em; min-width: 110px; }
+  .nav-buttons .btn { padding: 12px 14px; font-size: 0.95em; }
+  .question-text .code-display { font-size: 2em; letter-spacing: 4px; }
+  .subtitle { font-size: 0.9em; }
+  .progress-text { font-size: 0.88em; }
+  .question-prompt { font-size: 0.88em; }
+  .mode-desc { font-size: 0.88em; }
+}
+/* Desktop/Tablet - scale up */
+@media (min-width: 768px) {
+  .container { max-width: 800px; padding: 32px; }
+  h1 { font-size: 2em; margin-bottom: 10px; }
+  .subtitle { font-size: 1.1em; margin-bottom: 28px; }
+  .start-screen { padding: 48px 20px; }
+  .start-screen .logo { font-size: 3.5em; margin-bottom: 16px; }
+  .toggle-group { margin-bottom: 28px; }
+  .toggle-label { font-size: 1.1em; margin-bottom: 10px; }
+  .toggle-btn { padding: 14px 28px; font-size: 1.08em; min-width: 160px; }
+  .toggle-row { gap: 12px; }
+  .mode-desc { font-size: 1.05em; margin-bottom: 24px; }
+  .btn { padding: 18px 40px; font-size: 1.2em; }
+  .progress-bar { height: 12px; margin-bottom: 14px; }
+  .progress-text { font-size: 1.05em; margin-bottom: 18px; }
+  .question-card { padding: 32px; margin-bottom: 20px; border-radius: 16px; }
+  .question-number { font-size: 1em; margin-bottom: 10px; }
+  .question-text { font-size: 1.4em; margin-bottom: 20px; }
+  .question-text .code-display { font-size: 2.8em; margin: 14px 0; letter-spacing: 8px; }
+  .question-text .city-display { font-size: 1.3em; margin: 14px 0; }
+  .question-prompt { font-size: 1.05em; margin-bottom: 20px; }
+  .options { gap: 14px; }
+  .option { padding: 18px 24px; font-size: 1.2em; min-height: 60px; gap: 16px; border-radius: 12px; }
+  .option input { width: 24px; height: 24px; }
+  .feedback { font-size: 1.15em; padding: 18px 20px; }
+  .nav-buttons { margin-top: 20px; gap: 12px; }
+  .nav-buttons .btn { padding: 16px 28px; font-size: 1.1em; }
+  .results-card { padding: 32px; border-radius: 16px; }
+  .score-display { padding: 28px; margin-bottom: 28px; }
+  .score-number { font-size: 3.2em; }
+  .score-label { font-size: 1.15em; }
+  .score-percent { font-size: 1.6em; }
+  .review-item { padding: 18px; margin-bottom: 12px; }
+  .review-q { font-size: 1.1em; }
+  .review-detail { font-size: 1em; }
+  .filter-buttons { gap: 10px; margin-bottom: 20px; }
+  .filter-btn { padding: 12px 20px; font-size: 1em; }
+  .bottom-actions .btn { font-size: 1em; padding: 14px 22px; }
+  .bottom-actions { margin-top: 18px; gap: 12px; }
+}
+/* Lookup styles */
+.lookup-screen { padding: 24px 12px; }
+.lookup-input-wrap { position: relative; margin-bottom: 16px; }
+.lookup-input { width: 100%; padding: 18px 20px; font-size: 2em; letter-spacing: 8px; text-align: center; text-transform: uppercase; border: 2px solid #ccc; border-radius: 12px; outline: none; font-weight: 700; color: #00247d; background: white; transition: border-color 0.2s; }
+.lookup-input:focus { border-color: #00247d; }
+.lookup-input::placeholder { color: #ccc; letter-spacing: 4px; font-weight: 400; font-size: 0.8em; }
+.lookup-result { min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: white; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 28px 20px; margin-bottom: 16px; text-align: center; }
+.lookup-result-code { font-size: 2.8em; font-weight: 700; color: #00247d; letter-spacing: 8px; margin-bottom: 12px; }
+.lookup-result-city { font-size: 1.4em; font-weight: 600; color: #333; }
+.lookup-result-group { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; font-weight: 600; }
+.lookup-result-group.blue { background: #dbeafe; color: #1e40af; }
+.lookup-result-group.orange { background: #ffedd5; color: #9a3412; }
+.lookup-result-group.green { background: #dcfce7; color: #166534; }
+.lookup-empty { color: #999; font-size: 1.05em; }
+.lookup-not-found { color: #c62828; font-size: 1.05em; font-weight: 600; }
+@media (min-width: 768px) {
+  .lookup-input { font-size: 2.8em; padding: 22px 24px; }
+  .lookup-result { min-height: 160px; padding: 36px 28px; }
+  .lookup-result-code { font-size: 3.6em; }
+  .lookup-result-city { font-size: 1.7em; }
+}
+@media (max-width: 480px) {
+  .lookup-input { font-size: 1.6em; padding: 14px 16px; }
+  .lookup-result-code { font-size: 2em; letter-spacing: 6px; }
+  .lookup-result-city { font-size: 1.15em; }
+}
+/* Flashcard styles */
+.flashcard-scene { perspective: 800px; margin-bottom: 20px; }
+.flashcard { width: 100%; height: 220px; position: relative; cursor: pointer; transition: transform 0.5s; transform-style: preserve-3d; -webkit-user-select: none; user-select: none; }
+.flashcard.flipped { transform: rotateY(180deg); }
+.flashcard-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 24px; }
+.flashcard-front { background: white; }
+.flashcard-back { background: #e8eaf6; transform: rotateY(180deg); }
+.flashcard-code { font-size: 3em; font-weight: 700; color: #00247d; letter-spacing: 8px; }
+.flashcard-city { font-size: 1.4em; font-weight: 600; color: #333; text-align: center; }
+.flashcard-hint { text-align: center; color: #999; font-size: 0.9em; margin-bottom: 16px; }
+.flashcard-progress { text-align: center; color: #666; margin-bottom: 12px; font-size: 0.95em; font-weight: 600; }
+.flashcard-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.flashcard-nav .btn { flex: 1; text-align: center; }
+.btn-flashcard { background: #00247d; color: white; border: none; border-radius: 8px; padding: 14px 20px; font-size: 1em; cursor: pointer; transition: all 0.2s; display: block; width: 100%; max-width: 300px; margin: 0 auto; -webkit-user-select: none; user-select: none; }
+.btn-flashcard:hover { background: #001a5e; }
+.or-divider { text-align: center; color: #999; font-size: 0.95em; margin: 14px 0; }
+.group-btn { padding: 10px 14px; border: 2px solid #ccc; border-radius: 8px; background: white; cursor: pointer; font-size: 0.95em; font-weight: 600; transition: all 0.2s; -webkit-user-select: none; user-select: none; flex: 1; min-width: 70px; text-align: center; }
+.group-btn.active-all { background: #00247d; color: white; border-color: #00247d; }
+.group-btn.active-blue { background: #4a90d9; color: white; border-color: #4a90d9; }
+.group-btn.active-orange { background: #e8943a; color: white; border-color: #e8943a; }
+.group-btn.active-green { background: #6aaa64; color: white; border-color: #6aaa64; }
+.group-btn:not([class*="active-"]):hover { border-color: #999; }
+@media (max-width: 480px) {
+  .flashcard { height: 190px; }
+  .flashcard-face { padding: 18px; }
+  .flashcard-code { font-size: 2.5em; letter-spacing: 6px; }
+  .flashcard-city { font-size: 1.2em; }
+  .flashcard-hint { font-size: 0.85em; }
+  .flashcard-progress { font-size: 0.88em; }
+}
+@media (min-width: 768px) {
+  .flashcard { height: 280px; }
+  .flashcard-face { padding: 32px; border-radius: 16px; }
+  .flashcard-code { font-size: 4em; letter-spacing: 10px; }
+  .flashcard-city { font-size: 1.8em; }
+  .flashcard-hint { font-size: 1em; margin-bottom: 20px; }
+  .flashcard-progress { font-size: 1.05em; margin-bottom: 16px; }
+  .flashcard-nav .btn { padding: 16px 28px; font-size: 1.1em; }
+  .btn-flashcard { padding: 18px 24px; font-size: 1.15em; }
+}
+</style>
+</head>
+<body>
+<div class="container" id="app"></div>
+
+<script>
+const cityCodeData = [
+  // Alaska (2)
+  {code:"ANC",city:"Anchorage, AK"},{code:"FAI",city:"Fairbanks, AK"},
+  // Alabama (2)
+  {code:"BHM",city:"Birmingham, AL"},{code:"HSV",city:"Huntsville, AL"},
+  // Arizona (3)
+  {code:"PHX",city:"Phoenix, AZ"},{code:"PRC",city:"Prescott, AZ"},{code:"TUS",city:"Tucson, AZ"},
+  // Arkansas (2)
+  {code:"LIT",city:"Little Rock, AR"},{code:"XNA",city:"Fayetteville, AR"},
+  // California (18)
+  {code:"ACV",city:"Eureka, CA"},{code:"BFL",city:"Bakersfield, CA"},{code:"BIH",city:"Bishop, CA"},
+  {code:"BUR",city:"Burbank, CA"},{code:"CLD",city:"Carlsbad, CA"},{code:"FAT",city:"Fresno, CA"},
+  {code:"LAX",city:"Los Angeles, CA"},{code:"MRY",city:"Monterey, CA"},{code:"ONT",city:"Ontario, CA"},
+  {code:"PSP",city:"Palm Springs, CA"},{code:"RDD",city:"Redding, CA"},{code:"SAN",city:"San Diego, CA"},
+  {code:"SFO",city:"San Francisco, CA"},{code:"SJC",city:"San Jose, CA"},{code:"SBP",city:"San Luis Obispo, CA"},
+  {code:"SMF",city:"Sacramento, CA"},{code:"SNA",city:"Santa Ana/Orange County, CA"},{code:"SBA",city:"Santa Barbara, CA"},
+  // Colorado (9)
+  {code:"ASE",city:"Aspen, CO"},{code:"COS",city:"Colorado Springs, CO"},{code:"DEN",city:"Denver, CO"},
+  {code:"DRO",city:"Durango, CO"},{code:"EGE",city:"Eagle/Vail, CO"},{code:"GJT",city:"Grand Junction, CO"},
+  {code:"GUC",city:"Gunnison, CO"},{code:"HDN",city:"Hayden, CO"},{code:"MTJ",city:"Montrose, CO"},
+  // Connecticut (1)
+  {code:"BDL",city:"Hartford, CT"},
+  // DC (2)
+  {code:"IAD",city:"Washington (Dulles), DC"},{code:"DCA",city:"Washington (Reagan), DC"},
+  // Florida (10)
+  {code:"ECP",city:"Panama City, FL"},{code:"FLL",city:"Fort Lauderdale, FL"},{code:"JAX",city:"Jacksonville, FL"},
+  {code:"MCO",city:"Orlando, FL"},{code:"MIA",city:"Miami, FL"},{code:"PBI",city:"Palm Beach, FL"},
+  {code:"PNS",city:"Pensacola, FL"},{code:"RSW",city:"Fort Myers, FL"},{code:"SRQ",city:"Sarasota, FL"},
+  {code:"TPA",city:"Tampa, FL"},
+  // Georgia (2)
+  {code:"ATL",city:"Atlanta, GA"},{code:"SAV",city:"Savannah, GA"},
+  // Hawaii (4)
+  {code:"HNL",city:"Honolulu, HI (Oahu)"},{code:"KOA",city:"Kona, HI (Hawaii/Big Island)"},
+  {code:"LIH",city:"Lihue, HI (Kauai)"},{code:"OGG",city:"Kahului, HI (Maui)"},
+  // Idaho (3)
+  {code:"BOI",city:"Boise, ID"},{code:"IDA",city:"Idaho Falls, ID"},{code:"SUN",city:"Sun Valley, ID"},
+  // Illinois (3)
+  {code:"ORD",city:"Chicago, IL"},{code:"MLI",city:"Moline, IL"},{code:"PIA",city:"Peoria, IL"},
+  // Indiana (1)
+  {code:"IND",city:"Indianapolis, IN"},
+  // Iowa (3)
+  {code:"CID",city:"Cedar Rapids, IA"},{code:"DSM",city:"Des Moines, IA"},{code:"SUX",city:"Sioux City, IA"},
+  // Kansas (5)
+  {code:"DDC",city:"Dodge City, KS"},{code:"HYS",city:"Hays, KS"},{code:"ICT",city:"Wichita, KS"},
+  {code:"LBL",city:"Liberal, KS"},{code:"SLN",city:"Salina, KS"},
+  // Kentucky (2)
+  {code:"LEX",city:"Lexington, KY"},{code:"SDF",city:"Louisville, KY"},
+  // Louisiana (2)
+  {code:"MSY",city:"New Orleans, LA"},{code:"SHV",city:"Shreveport, LA"},
+  // Maine (2)
+  {code:"BGR",city:"Bangor, ME"},{code:"PWM",city:"Portland, ME"},
+  // Maryland (1)
+  {code:"BWI",city:"Baltimore, MD"},
+  // Massachusetts (1)
+  {code:"BOS",city:"Boston, MA"},
+  // Michigan (3)
+  {code:"DTW",city:"Detroit, MI"},{code:"GRR",city:"Grand Rapids, MI"},{code:"TVC",city:"Traverse City, MI"},
+  // Minnesota (1)
+  {code:"MSP",city:"Minneapolis/St. Paul, MN"},
+  // Missouri (5)
+  {code:"COU",city:"Columbia, MO"},{code:"JLN",city:"Joplin, MO"},{code:"MCI",city:"Kansas City, MO"},
+  {code:"SGF",city:"Springfield, MO"},{code:"STL",city:"St. Louis, MO"},
+  // Montana (8)
+  {code:"BIL",city:"Billings, MT"},{code:"BTM",city:"Butte, MT"},{code:"BZN",city:"Bozeman, MT"},
+  {code:"FCA",city:"Kalispell, MT"},{code:"GTF",city:"Great Falls, MT"},{code:"HLN",city:"Helena, MT"},
+  {code:"MSO",city:"Missoula, MT"},{code:"WYS",city:"Yellowstone, MT"},
+  // Nebraska (5)
+  {code:"BFF",city:"Scottsbluff, NE"},{code:"EAR",city:"Kearney, NE"},{code:"LBF",city:"North Platte, NE"},
+  {code:"LNK",city:"Lincoln, NE"},{code:"OMA",city:"Omaha, NE"},
+  // Nevada (2)
+  {code:"LAS",city:"Las Vegas, NV"},{code:"RNO",city:"Reno, NV"},
+  // New Jersey (1)
+  {code:"EWR",city:"Newark, NJ"},
+  // New Mexico (5)
+  {code:"ABQ",city:"Albuquerque, NM"},{code:"FMN",city:"Farmington, NM"},{code:"HOB",city:"Hobbs, NM"},
+  {code:"ROW",city:"Roswell, NM"},{code:"SAF",city:"Santa Fe, NM"},
+  // New York (4)
+  {code:"ALB",city:"Albany, NY"},{code:"BUF",city:"Buffalo, NY"},
+  {code:"LGA",city:"New York (LaGuardia), NY"},{code:"SYR",city:"Syracuse, NY"},
+  // North Carolina (4)
+  {code:"AVL",city:"Asheville, NC"},{code:"CLT",city:"Charlotte, NC"},
+  {code:"ILM",city:"Wilmington, NC"},{code:"RDU",city:"Raleigh/Durham, NC"},
+  // North Dakota (7)
+  {code:"BIS",city:"Bismarck, ND"},{code:"DIK",city:"Dickinson, ND"},{code:"DVL",city:"Devils Lake, ND"},
+  {code:"FAR",city:"Fargo, ND"},{code:"JMS",city:"Jamestown, ND"},{code:"MOT",city:"Minot, ND"},
+  {code:"XWA",city:"Williston, ND"},
+  // Ohio (4)
+  {code:"CLE",city:"Cleveland, OH"},{code:"CMH",city:"Columbus, OH"},
+  {code:"CVG",city:"Cincinnati, OH"},{code:"DAY",city:"Dayton, OH"},
+  // Oklahoma (2)
+  {code:"OKC",city:"Oklahoma City, OK"},{code:"TUL",city:"Tulsa, OK"},
+  // Oregon (5)
+  {code:"EUG",city:"Eugene, OR"},{code:"MFR",city:"Medford, OR"},{code:"OTH",city:"North Bend, OR"},
+  {code:"PDX",city:"Portland, OR"},{code:"RDM",city:"Redmond, OR"},
+  // Pennsylvania (2)
+  {code:"PHL",city:"Philadelphia, PA"},{code:"PIT",city:"Pittsburgh, PA"},
+  // South Carolina (3)
+  {code:"CHS",city:"Charleston, SC"},{code:"GSP",city:"Greenville, SC"},{code:"MYR",city:"Myrtle Beach, SC"},
+  // South Dakota (4)
+  {code:"ATY",city:"Watertown, SD"},{code:"FSD",city:"Sioux Falls, SD"},
+  {code:"PIR",city:"Pierre, SD"},{code:"RAP",city:"Rapid City, SD"},
+  // Tennessee (4)
+  {code:"BNA",city:"Nashville, TN"},{code:"CHA",city:"Chattanooga, TN"},
+  {code:"MEM",city:"Memphis, TN"},{code:"TYS",city:"Knoxville, TN"},
+  // Texas (10)
+  {code:"ABI",city:"Abilene, TX"},{code:"AMA",city:"Amarillo, TX"},{code:"AUS",city:"Austin, TX"},
+  {code:"DFW",city:"Dallas/Fort Worth, TX"},{code:"ELP",city:"El Paso, TX"},{code:"IAH",city:"Houston, TX"},
+  {code:"LBB",city:"Lubbock, TX"},{code:"MAF",city:"Midland, TX"},{code:"SAT",city:"San Antonio, TX"},
+  {code:"HRL",city:"Harlingen, TX"},
+  // Utah (2)
+  {code:"SGU",city:"St. George, UT"},{code:"SLC",city:"Salt Lake City, UT"},
+  // Vermont (1)
+  {code:"BTV",city:"Burlington, VT"},
+  // Virginia (2)
+  {code:"ORF",city:"Norfolk, VA"},{code:"RIC",city:"Richmond, VA"},
+  // Washington (3)
+  {code:"GEG",city:"Spokane, WA"},{code:"PSC",city:"Pasco, WA"},{code:"SEA",city:"Seattle, WA"},
+  // Wisconsin (3)
+  {code:"ATW",city:"Appleton, WI"},{code:"MKE",city:"Milwaukee, WI"},{code:"MSN",city:"Madison, WI"},
+  // Wyoming (9)
+  {code:"COD",city:"Cody, WY"},{code:"CPR",city:"Casper, WY"},{code:"CYS",city:"Cheyenne, WY"},
+  {code:"GCC",city:"Gillette, WY"},{code:"JAC",city:"Jackson, WY"},{code:"LAR",city:"Laramie, WY"},
+  {code:"RIW",city:"Riverton, WY"},{code:"RKS",city:"Rock Springs, WY"},{code:"SHR",city:"Sheridan, WY"},
+  // Bahamas (1)
+  {code:"NAS",city:"Nassau, Bahamas"},
+  // Belize (1)
+  {code:"BZE",city:"Belize City, Belize"},
+  // Canada (6)
+  {code:"YEG",city:"Edmonton, Canada"},{code:"YQR",city:"Regina, Canada"},
+  {code:"YVR",city:"Vancouver, Canada"},{code:"YWG",city:"Winnipeg, Canada"},
+  {code:"YYC",city:"Calgary, Canada"},{code:"YYZ",city:"Toronto, Canada"},
+  // Costa Rica (2)
+  {code:"LIR",city:"Liberia, Costa Rica"},{code:"SJO",city:"San Jose, Costa Rica"},
+  // Dominican Republic (1)
+  {code:"PUJ",city:"Punta Cana, Dominican Republic"},
+  // Germany (2)
+  {code:"FRA",city:"Frankfurt, Germany"},{code:"MUC",city:"Munich, Germany"},
+  // Honduras (1)
+  {code:"RTB",city:"Roatan, Honduras"},
+  // Italy (1)
+  {code:"FCO",city:"Rome, Italy"},
+  // Jamaica (1)
+  {code:"MBJ",city:"Montego Bay, Jamaica"},
+  // Japan (1)
+  {code:"NRT",city:"Narita (Tokyo), Japan"},
+  // Mexico (5)
+  {code:"CZM",city:"Cozumel, Mexico"},{code:"CUN",city:"Cancun, Mexico"},
+  {code:"MEX",city:"Mexico City, Mexico"},{code:"PVR",city:"Puerto Vallarta, Mexico"},
+  {code:"SJD",city:"San Jose del Cabo, Mexico"},
+  // Puerto Rico (1)
+  {code:"SJU",city:"San Juan, Puerto Rico"},
+  // United Kingdom (1)
+  {code:"LHR",city:"London, United Kingdom"}
+];
+
+// Group assignments: blue, orange, green (from training sheet columns)
+const blueSet = new Set(["ANC","FAI","ACV","BFL","BUR","FAT","LAX","BIH","MRY","ONT","PSP","SMF","SAN","SFO","SJC","SBP","SNA","SBA","RDD","CLD","HNL","KOA","LIH","OGG","BOI","IDA","SUN","EUG","MFR","OTH","PDX","RDM","LAS","RNO","PSC","GEG","SEA","PHX","PRC","TUS","SGU","SLC","ABQ","HOB","SAF","FMN","ROW","ASE","COS","DEN","DRO","EGE","GJT","GUC","HDN","MTJ","CLE","CMH","CVG","DAY","BNA","MEM","TYS","CHA","ATW","MSN","MKE"]);
+const orangeSet = new Set(["BIL","BZN","BTM","FCA","GTF","HLN","WYS","MSO","CPR","CYS","COD","GCC","JAC","LAR","RIW","RKS","SHR","DDC","HYS","ICT","LBL","SLN","OKC","TUL","BIS","DVL","DIK","FAR","XWA","JMS","MOT","BFF","LBF","EAR","LNK","OMA","FSD","RAP","ATY","PIR","LIT","XNA","CID","DSM","SUX","IND","JLN","MCI","SGF","STL","COU","MSP","AMA","AUS","DFW","ELP","IAH","LBB","MAF","SAT","HRL","ABI","MSY","SHV","CHS","GSP","MYR"]);
+cityCodeData.forEach(item => {
+  if (blueSet.has(item.code)) item.group = 'blue';
+  else if (orangeSet.has(item.code)) item.group = 'orange';
+  else item.group = 'green';
+});
+
+function getFilteredCodes() {
+  if (state.selectedGroup === 'all') return cityCodeData;
+  return cityCodeData.filter(c => c.group === state.selectedGroup);
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const state = {
+  screen: 'start',
+  direction: 'codeToCity',
+  mode: 'practice',
+  questions: [],
+  currentIndex: 0,
+  answers: {},
+  submitted: false,
+  reviewFilter: 'all',
+  flashcards: [],
+  flashcardIndex: 0,
+  flashcardFlipped: false,
+  selectedGroup: 'all',
+  lookupQuery: ''
+};
+
+function generateQuestions() {
+  const pool = getFilteredCodes();
+  const shuffled = shuffle(pool);
+  return shuffled.map((item, idx) => {
+    const wrongPool = cityCodeData.filter(c => c.code !== item.code);
+    const wrongs = shuffle(wrongPool).slice(0, 3);
+    let options, correctIndex;
+
+    if (state.direction === 'codeToCity') {
+      const allOptions = shuffle([item, ...wrongs]);
+      options = allOptions.map(o => o.city);
+      correctIndex = allOptions.indexOf(item);
+    } else {
+      const allOptions = shuffle([item, ...wrongs]);
+      options = allOptions.map(o => o.code);
+      correctIndex = allOptions.indexOf(item);
+    }
+
+    return {
+      id: idx,
+      code: item.code,
+      city: item.city,
+      options,
+      correct: correctIndex
+    };
+  });
+}
+
+function getAnswer(qId) { return state.answers[qId] ?? null; }
+
+function selectAnswer(qId, optIndex) {
+  const ans = getAnswer(qId);
+  if (ans !== null && ans._locked) return;
+  state.answers[qId] = { value: optIndex };
+  render();
+}
+
+function checkAnswer(qId) {
+  if (!state.answers[qId]) return;
+  state.answers[qId]._locked = true;
+  render();
+}
+
+function resetQuestion(qId) {
+  delete state.answers[qId];
+  render();
+}
+
+function submitQuiz() {
+  state.submitted = true;
+  state.screen = 'results';
+  state.reviewFilter = 'all';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function jumpToQuestion() {
+  const num = prompt(`Enter question number (1-${state.questions.length}):`);
+  if (num && !isNaN(num)) {
+    const idx = parseInt(num) - 1;
+    if (idx >= 0 && idx < state.questions.length) {
+      state.currentIndex = idx;
+      render();
+      window.scrollTo(0, 0);
+    }
+  }
+}
+
+function startFlashcards() {
+  state.flashcards = shuffle(getFilteredCodes()).map(item => ({
+    ...item,
+    showCodeFirst: Math.random() < 0.5
+  }));
+  state.flashcardIndex = 0;
+  state.flashcardFlipped = false;
+  state.screen = 'flashcards';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function flipCard() {
+  state.flashcardFlipped = !state.flashcardFlipped;
+  render();
+}
+
+function nextCard() {
+  if (state.flashcardIndex < state.flashcards.length - 1) {
+    state.flashcardIndex++;
+    state.flashcardFlipped = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+
+function prevCard() {
+  if (state.flashcardIndex > 0) {
+    state.flashcardIndex--;
+    state.flashcardFlipped = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+
+function renderFlashcards(app) {
+  const card = state.flashcards[state.flashcardIndex];
+  const total = state.flashcards.length;
+  const num = state.flashcardIndex + 1;
+  const flipped = state.flashcardFlipped;
+  const progress = (num / total) * 100;
+  const isFirst = state.flashcardIndex === 0;
+  const isLast = state.flashcardIndex === total - 1;
+  const codeFirst = card.showCodeFirst;
+  const frontContent = codeFirst
+    ? `<div class="flashcard-code">${card.code}</div>`
+    : `<div class="flashcard-city">${card.city}</div>`;
+  const backContent = codeFirst
+    ? `<div class="flashcard-city">${card.city}</div>`
+    : `<div class="flashcard-code">${card.code}</div>`;
+  const hintText = flipped
+    ? (codeFirst ? 'Tap card to show code' : 'Tap card to show city')
+    : (codeFirst ? 'Tap card to reveal city' : 'Tap card to reveal code');
+
+  app.innerHTML = `
+    <h1>United Airlines City Codes</h1>
+    <p class="subtitle">Flashcard Study Mode${state.selectedGroup !== 'all' ? ' - ' + state.selectedGroup.charAt(0).toUpperCase() + state.selectedGroup.slice(1) + ' Section' : ''}</p>
+    <div class="progress-bar"><div class="progress-fill" style="width: ${progress}%"></div></div>
+    <div class="flashcard-progress">Card ${num} of ${total}</div>
+    <div class="flashcard-scene" onclick="flipCard()">
+      <div class="flashcard ${flipped ? 'flipped' : ''}">
+        <div class="flashcard-face flashcard-front">
+          ${frontContent}
+        </div>
+        <div class="flashcard-face flashcard-back">
+          ${backContent}
+        </div>
+      </div>
+    </div>
+    <div class="flashcard-hint">${hintText}</div>
+    <div class="flashcard-nav">
+      <button class="btn btn-secondary" ${isFirst ? 'disabled' : ''} onclick="event.stopPropagation(); prevCard();">Previous</button>
+      <button class="btn btn-primary" ${isLast ? 'disabled' : ''} onclick="event.stopPropagation(); nextCard();">Next</button>
+    </div>
+    <div class="bottom-actions" style="margin-top: 20px;">
+      <button class="btn btn-secondary" onclick="startFlashcards();">Shuffle &amp; Restart</button>
+      <button class="btn btn-secondary" onclick="state.screen='start'; render(); window.scrollTo(0,0);">Back to Menu</button>
+    </div>
+  `;
+}
+
+function renderLookup(app) {
+  const codeMap = {};
+  cityCodeData.forEach(item => { codeMap[item.code] = item; });
+
+  const query = (state.lookupQuery || '').toUpperCase().trim();
+  let resultHtml = '';
+  if (query.length === 0) {
+    resultHtml = '<span class="lookup-empty">Type a 3-letter code above to look it up.</span>';
+  } else if (query.length < 3) {
+    resultHtml = '<span class="lookup-empty">Keep typing&hellip;</span>';
+  } else {
+    const match = codeMap[query];
+    if (match) {
+      const groupLabel = match.group.charAt(0).toUpperCase() + match.group.slice(1) + ' Section';
+      resultHtml = `
+        <div class="lookup-result-code">${match.code}</div>
+        <div class="lookup-result-city">${match.city}</div>
+        <span class="lookup-result-group ${match.group}">${groupLabel}</span>
+      `;
+    } else {
+      resultHtml = '<span class="lookup-not-found">Code not found. Check spelling and try again.</span>';
+    }
+  }
+
+  app.innerHTML = `
+    <h1>United Airlines City Codes</h1>
+    <p class="subtitle">Code Lookup &mdash; All 201 Codes</p>
+    <div class="lookup-screen">
+      <div class="lookup-input-wrap">
+        <input
+          class="lookup-input"
+          type="text"
+          maxlength="3"
+          placeholder="e.g. DEN"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          value="${query}"
+          oninput="state.lookupQuery = this.value; render();"
+          id="lookup-input"
+        >
+      </div>
+      <div class="lookup-result">
+        ${resultHtml}
+      </div>
+      <div class="bottom-actions">
+        <button class="btn btn-secondary" onclick="state.screen='start'; state.lookupQuery=''; render(); window.scrollTo(0,0);">Back to Menu</button>
+      </div>
+    </div>
+  `;
+
+  // Restore focus and cursor position
+  const input = document.getElementById('lookup-input');
+  if (input) {
+    input.focus();
+    const len = input.value.length;
+    input.setSelectionRange(len, len);
+  }
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (state.screen === 'start') renderStart(app);
+  else if (state.screen === 'quiz') renderQuiz(app);
+  else if (state.screen === 'results') renderResults(app);
+  else if (state.screen === 'flashcards') renderFlashcards(app);
+  else if (state.screen === 'lookup') renderLookup(app);
+}
+
+function renderStart(app) {
+  const dirDesc = state.direction === 'codeToCity'
+    ? 'See a 3-letter code, pick the correct city.'
+    : 'See a city name, pick the correct 3-letter code.';
+  const modeDesc = state.mode === 'test'
+    ? 'Answer all questions, then submit to see your score.'
+    : 'Get instant feedback after each answer.';
+  const filtered = getFilteredCodes();
+  const blueCount = cityCodeData.filter(c => c.group === 'blue').length;
+  const orangeCount = cityCodeData.filter(c => c.group === 'orange').length;
+  const greenCount = cityCodeData.filter(c => c.group === 'green').length;
+  const g = state.selectedGroup;
+
+  app.innerHTML = `
+    <div class="start-screen">
+      <div class="logo">✈️</div>
+      <h1>United Airlines City Codes</h1>
+      <p class="subtitle">UA &amp; UAX City Codes - DIA (Denver)<br>${filtered.length} codes selected</p>
+
+      <div class="toggle-group">
+        <div class="toggle-label">Section</div>
+        <div class="toggle-row" style="gap: 6px;">
+          <button class="group-btn ${g === 'all' ? 'active-all' : ''}" onclick="state.selectedGroup='all'; render();">All (${cityCodeData.length})</button>
+          <button class="group-btn ${g === 'blue' ? 'active-blue' : ''}" onclick="state.selectedGroup='blue'; render();">Blue (${blueCount})</button>
+          <button class="group-btn ${g === 'orange' ? 'active-orange' : ''}" onclick="state.selectedGroup='orange'; render();">Orange (${orangeCount})</button>
+          <button class="group-btn ${g === 'green' ? 'active-green' : ''}" onclick="state.selectedGroup='green'; render();">Green (${greenCount})</button>
+        </div>
+      </div>
+
+      <div class="toggle-group">
+        <div class="toggle-label">Quiz Direction</div>
+        <div class="toggle-row">
+          <button class="toggle-btn ${state.direction === 'codeToCity' ? 'active' : ''}" onclick="state.direction='codeToCity'; render();">Code → City</button>
+          <button class="toggle-btn ${state.direction === 'cityToCode' ? 'active' : ''}" onclick="state.direction='cityToCode'; render();">City → Code</button>
+        </div>
+        <p class="mode-desc" style="margin-top: 6px;">${dirDesc}</p>
+      </div>
+
+      <div class="toggle-group">
+        <div class="toggle-label">Quiz Mode</div>
+        <div class="toggle-row">
+          <button class="toggle-btn ${state.mode === 'test' ? 'active' : ''}" onclick="state.mode='test'; render();">Test Mode</button>
+          <button class="toggle-btn ${state.mode === 'practice' ? 'active' : ''}" onclick="state.mode='practice'; render();">Practice Mode</button>
+        </div>
+        <p class="mode-desc" style="margin-top: 6px;">${modeDesc}</p>
+      </div>
+
+      <button class="btn btn-primary" onclick="startQuiz()" style="width: 100%; max-width: 300px; margin-top: 8px;">Start Quiz (${filtered.length} codes)</button>
+      <div class="or-divider">or</div>
+      <button class="btn-flashcard" onclick="startFlashcards()">📇 Study Flashcards (${filtered.length} codes)</button>
+      <div class="or-divider">or</div>
+      <button class="btn-flashcard" style="background: #1a5276;" onclick="state.screen='lookup'; render(); window.scrollTo(0,0);">🔍 Look Up a Code</button>
+    </div>
+  `;
+}
+
+function startQuiz() {
+  state.questions = generateQuestions();
+  state.currentIndex = 0;
+  state.answers = {};
+  state.submitted = false;
+  state.screen = 'quiz';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderQuiz(app) {
+  const q = state.questions[state.currentIndex];
+  const ans = getAnswer(q.id);
+  const isPractice = state.mode === 'practice';
+  const selected = ans ? ans.value : null;
+  const locked = ans ? !!ans._locked : false;
+  const hasAnswer = selected !== null;
+
+  const questionDisplay = state.direction === 'codeToCity'
+    ? `<span class="code-display">${q.code}</span><span class="question-prompt">What city does this code represent?</span>`
+    : `<span class="city-display">${q.city}</span><span class="question-prompt">What is the airport code for this city?</span>`;
+
+  let optionsHtml = q.options.map((opt, i) => {
+    const isSelected = selected === i;
+    let extraClass = isSelected ? 'selected' : '';
+
+    if (locked || state.submitted) {
+      if (i === q.correct) extraClass = 'correct show-correct';
+      else if (isSelected) extraClass = 'incorrect';
+      else extraClass = '';
+    }
+
+    const disabled = locked || state.submitted;
+    return `<div class="option ${extraClass}" onclick="${disabled ? '' : `selectAnswer(${q.id}, ${i})`}">
+      <input type="radio" ${isSelected ? 'checked' : ''} ${disabled ? 'disabled' : ''} tabindex="-1">
+      <label>${opt}</label>
+    </div>`;
+  }).join('');
+
+  let feedbackHtml = '';
+  if (locked) {
+    if (selected === q.correct) {
+      feedbackHtml = '<div class="feedback correct">Correct!</div>';
+    } else {
+      feedbackHtml = `<div class="feedback incorrect">Incorrect. The correct answer is: ${q.options[q.correct]}</div>`;
+    }
+  }
+
+  const progress = ((state.currentIndex + 1) / state.questions.length) * 100;
+
+  let navHtml = '';
+  if (isPractice) {
+    navHtml = `
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" ${state.currentIndex === 0 ? 'disabled' : ''} onclick="state.currentIndex--; render(); window.scrollTo(0,0);">Previous</button>
+        <div style="display: flex; gap: 8px;">
+          ${!locked && hasAnswer ? `<button class="btn btn-primary" onclick="checkAnswer(${q.id})">Check Answer</button>` : ''}
+          ${state.currentIndex < state.questions.length - 1 ? `<button class="btn btn-primary" onclick="state.currentIndex++; render(); window.scrollTo(0,0);">Next</button>` : ''}
+          ${state.currentIndex === state.questions.length - 1 ? `<button class="btn btn-primary" onclick="submitQuiz()">Finish &amp; Review</button>` : ''}
+        </div>
+      </div>
+    `;
+  } else {
+    navHtml = `
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" ${state.currentIndex === 0 ? 'disabled' : ''} onclick="state.currentIndex--; render(); window.scrollTo(0,0);">Previous</button>
+        <div>
+          ${state.currentIndex < state.questions.length - 1
+            ? `<button class="btn btn-primary" onclick="state.currentIndex++; render(); window.scrollTo(0,0);">Next</button>`
+            : `<button class="btn btn-primary" onclick="submitQuiz()">Submit Test</button>`}
+        </div>
+      </div>
+    `;
+  }
+
+  app.innerHTML = `
+    <h1>United Airlines City Codes</h1>
+    <div class="progress-bar"><div class="progress-fill" style="width: ${progress}%"></div></div>
+    <div class="progress-text">Question ${state.currentIndex + 1} of ${state.questions.length} ${isPractice ? '(Practice Mode)' : '(Test Mode)'}</div>
+    <div class="question-card">
+      <div class="question-number">Question ${state.currentIndex + 1}</div>
+      <div class="question-text">${questionDisplay}</div>
+      <div class="options">${optionsHtml}</div>
+      ${feedbackHtml}
+      ${hasAnswer ? `<div style="margin-top: 12px;"><button class="btn btn-secondary" onclick="resetQuestion(${q.id})" style="font-size: 0.85em; padding: 8px 14px;">Reset Question</button></div>` : ''}
+    </div>
+    ${navHtml}
+    <div class="bottom-actions">
+      <button class="btn btn-secondary" onclick="jumpToQuestion()">Jump to Question...</button>
+      <button class="btn btn-secondary" onclick="if(confirm('Restart the quiz? Your progress will be lost.')){state.screen='start'; render(); window.scrollTo(0,0);}">Restart</button>
+    </div>
+  `;
+}
+
+function renderResults(app) {
+  let correctCount = 0;
+  let incorrectCount = 0;
+  let skippedCount = 0;
+
+  const results = state.questions.map(q => {
+    const ans = getAnswer(q.id);
+    const selected = ans ? ans.value : null;
+    const wasCorrect = selected === q.correct;
+    const wasSkipped = selected === null;
+
+    if (wasSkipped) skippedCount++;
+    else if (wasCorrect) correctCount++;
+    else incorrectCount++;
+
+    return { q, selected, wasCorrect, wasSkipped };
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correctCount / total) * 100);
+  const passing = pct >= 80;
+
+  let filtered = results;
+  if (state.reviewFilter === 'incorrect') filtered = results.filter(r => !r.wasCorrect && !r.wasSkipped);
+  else if (state.reviewFilter === 'correct') filtered = results.filter(r => r.wasCorrect);
+  else if (state.reviewFilter === 'skipped') filtered = results.filter(r => r.wasSkipped);
+
+  const reviewHtml = filtered.map(r => {
+    const { q, selected, wasCorrect, wasSkipped } = r;
+    const status = wasSkipped ? 'skipped' : (wasCorrect ? 'correct' : 'incorrect');
+    const icon = wasSkipped ? '&#9898;' : (wasCorrect ? '&#9989;' : '&#10060;');
+    const qNum = results.indexOf(r) + 1;
+
+    const prompt = state.direction === 'codeToCity' ? q.code : q.city;
+    const correctAnswer = q.options[q.correct];
+
+    let detailHtml = '';
+    if (wasSkipped) {
+      detailHtml = `<span class="your-answer">Not answered</span><br>`;
+    } else if (!wasCorrect) {
+      detailHtml = `<span class="your-answer">Your answer: ${q.options[selected]}</span><br>`;
+    }
+    detailHtml += `<span class="correct-answer">Correct: ${correctAnswer}</span>`;
+
+    return `<div class="review-item ${status}">
+      <div class="review-q">${icon} Q${qNum}: ${prompt}</div>
+      <div class="review-detail">${detailHtml}</div>
+    </div>`;
+  }).join('');
+
+  const dirLabel = state.direction === 'codeToCity' ? 'Code → City' : 'City → Code';
+
+  app.innerHTML = `
+    <h1>United Airlines City Codes</h1>
+    <p class="subtitle">Quiz Results (${dirLabel})</p>
+    <div class="results-card">
+      <div class="score-display">
+        <div class="score-number">${correctCount} / ${total}</div>
+        <div class="score-label">Questions Correct</div>
+        <div class="score-percent ${passing ? 'pass' : 'fail'}">${pct}% ${passing ? '- PASSING' : '- Keep Studying'}</div>
+        ${skippedCount > 0 ? `<div style="color: #f57f17; margin-top: 8px; font-size: 0.9em;">${skippedCount} question${skippedCount > 1 ? 's' : ''} skipped</div>` : ''}
+      </div>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <button class="btn btn-primary" onclick="state.screen='start'; render(); window.scrollTo(0,0);" style="width: 100%; max-width: 280px;">Take Again</button>
+      </div>
+    </div>
+    <div class="results-card">
+      <h2 style="margin-bottom: 10px; font-size: 1.1em;">Review Answers</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn ${state.reviewFilter === 'all' ? 'active' : ''}" onclick="state.reviewFilter='all'; render();">All (${total})</button>
+        <button class="filter-btn ${state.reviewFilter === 'incorrect' ? 'active' : ''}" onclick="state.reviewFilter='incorrect'; render();">Incorrect (${incorrectCount})</button>
+        <button class="filter-btn ${state.reviewFilter === 'correct' ? 'active' : ''}" onclick="state.reviewFilter='correct'; render();">Correct (${correctCount})</button>
+        ${skippedCount > 0 ? `<button class="filter-btn ${state.reviewFilter === 'skipped' ? 'active' : ''}" onclick="state.reviewFilter='skipped'; render();">Skipped (${skippedCount})</button>` : ''}
+      </div>
+      ${reviewHtml}
+    </div>
+  `;
+}
+
+render();
+</script>
+</body>
+</html>
